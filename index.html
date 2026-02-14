@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>SPICE SQUARE</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#111;
+color:#fff;
+}
+
+header{
+background:#e63946;
+padding:15px;
+text-align:center;
+}
+
+.section{
+padding:15px;
+}
+
+.item{
+background:#1c1c1c;
+padding:12px;
+border-radius:12px;
+margin-bottom:15px;
+}
+
+.item img{
+width:100%;
+height:auto;
+border-radius:10px;
+margin-bottom:8px;
+display:block;
+}
+
+button{
+background:#e63946;
+border:none;
+padding:8px 12px;
+color:#fff;
+border-radius:6px;
+cursor:pointer;
+}
+
+#cart{
+position:fixed;
+bottom:0;
+width:100%;
+background:#222;
+padding:10px;
+}
+
+input{
+width:100%;
+padding:8px;
+margin-bottom:8px;
+border-radius:6px;
+border:none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>SPICE SQUARE</h1>
+<p>Taste That Brings You Back</p>
+</header>
+
+<div id="menu"></div>
+
+<div id="cart">
+<h3>Cart</h3>
+<div id="cartItems"></div>
+<h4 id="total">Total: ₹0</h4>
+
+<input type="text" id="custName" placeholder="Your Name">
+<input type="text" id="custMobile" placeholder="Mobile Number">
+
+<button onclick="placeOrder()">Place Order (Cash on Delivery)</button>
+</div>
+
+<script>
+
+const ownerNumber = "918780343199";
+
+const menuData = {
+
+"NON-VEG PIZZA":{
+"Chicken Pizza":150,
+"Chicken Garlic Pizza":200,
+"Chicken Tandoori Pizza":220,
+"Chicken Makhani Pizza":250,
+"Chicken Cheese Blast Pizza":260,
+"Chicken Burger Pizza":270
+},
+
+"VEG PIZZA":{
+"Margherita Pizza":90,
+"Italian Pizza":120,
+"Garlic Pizza":130,
+"Paneer Tikka Pizza":160,
+"Paneer Punjabi Pizza":180
+},
+
+"BURGER":{
+"Chicken Burger":120,
+"Chicken Tandoori Burger":140,
+"Chicken Makhani Burger":150,
+"Tandoori Burger":90,
+"Veg Burger":80
+},
+
+"HOTDOG":{
+"Veg Hotdog":100,
+"Non-Veg Hotdog":150
+},
+
+"SANDWICH":{
+"Masala Cheese Sandwich":80,
+"Veg-Cheese Sandwich":90,
+"Chicken Tandoori Sandwich":160,
+"Chicken Masala Sandwich":170
+},
+
+"OTHERS":{
+"French Fries":60
+}
+
+};
+
+
+const itemImages = {
+
+"Chicken Pizza":"https://i.postimg.cc/NLJJ6MYc/image.jpg",
+"Chicken Garlic Pizza":"https://i.postimg.cc/NLJJ6MYc/image.jpg",
+"Chicken Tandoori Pizza":"https://i.postimg.cc/NLJJ6MYc/image.jpg",
+"Chicken Makhani Pizza":"https://i.postimg.cc/NLJJ6MYc/image.jpg",
+"Chicken Cheese Blast Pizza":"https://i.postimg.cc/1VfLGVjF/image.jpg",
+
+"Margherita Pizza":"https://i.postimg.cc/xXMVpHTW/image.jpg",
+"Italian Pizza":"https://i.postimg.cc/R6T85Qj7/image.jpg",
+"Garlic Pizza":"https://i.postimg.cc/R6T85Qj7/image.jpg",
+"Paneer Tikka Pizza":"https://i.postimg.cc/yJMpSrzF/image.jpg",
+"Paneer Punjabi Pizza":"https://i.postimg.cc/yJMpSrzF/image.jpg",
+
+"Chicken Burger":"https://i.postimg.cc/1nqLyYjz/image.jpg",
+"Chicken Tandoori Burger":"https://i.postimg.cc/1nqLyYjz/image.jpg",
+"Chicken Makhani Burger":"https://i.postimg.cc/1nqLyYjz/image.jpg"
+
+};
+
+let cart=[];
+let total=0;
+
+function buildMenu(){
+let h="";
+
+for(let c in menuData){
+h+=`<div class="section"><h2>${c}</h2>`;
+
+for(let i in menuData[c]){
+
+let price=menuData[c][i];
+let img=itemImages[i];
+
+h+=`<div class="item">`;
+
+if(img){
+h+=`<img src="${img}">`;
+}
+
+h+=`
+<h4>${i}</h4>
+<p>₹${price}</p>
+<button onclick="addItem('${i}',${price})">Add</button>
+</div>
+`;
+}
+
+h+="</div>";
+}
+
+document.getElementById("menu").innerHTML=h;
+}
+
+function addItem(name,price){
+cart.push({name,price});
+total+=price;
+updateCart();
+}
+
+function updateCart(){
+let h="";
+cart.forEach(i=>{
+h+=`<div>${i.name} - ₹${i.price}</div>`;
+});
+document.getElementById("cartItems").innerHTML=h;
+document.getElementById("total").innerText="Total: ₹"+total;
+}
+
+function placeOrder(){
+let name=document.getElementById("custName").value;
+let mobile=document.getElementById("custMobile").value;
+
+if(!name || !mobile || cart.length==0){
+alert("Fill details & add items");
+return;
+}
+
+let orderText="New Order%0A";
+cart.forEach(i=>{
+orderText+=i.name+" - ₹"+i.price+"%0A";
+});
+
+orderText+="%0ATotal: ₹"+total;
+orderText+="%0ACustomer: "+name;
+orderText+="%0AMobile: "+mobile;
+orderText+="%0AAddress: Aman Nagar Chowkdi, Char Rasta, Bhuj-Kutch";
+orderText+="%0APayment: Cash on Delivery";
+
+window.open(`https://wa.me/${ownerNumber}?text=${orderText}`,'_blank');
+}
+
+buildMenu();
+
+</script>
+
+</body>
+</html>
